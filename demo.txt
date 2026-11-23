@@ -1,0 +1,64 @@
+# PII Redactor – Sample Test Prompts
+
+## 1. Banking Customer Complaint
+
+Customer Michael Anderson reported an unauthorized transaction on credit card 4242424242424242. The transaction occurred twice on 2026-11-08.
+
+Please contact him at +91 9123456780 or +1 (555) 234-5678.
+
+His Aadhaar number is 5678 1234 9012 and passport number is B2345678.
+
+The credit cardholder name Michael Anderson must also be redacted.
+
+
+
+## 2. International Payment Dispute
+
+Customer Olivia Wilson contacted the support department regarding a failed payment using credit card 5555555555554444.
+
+The payment was attempted on 2026-11-09. Her registered phone numbers are +44 20 7946 0123 and +61 412 345 678.
+
+Her Aadhaar number is 6789 2345 0123 and passport number is C3456789.
+
+The name on the credit card is Olivia Wilson. Redact this name as well.
+
+
+
+## 3. Insurance Claim Verification
+
+David Miller submitted an insurance claim involving a duplicate card transaction of 378282246310005 on 2026-11-11.
+
+The insurance department can reach him at +971 501234567.
+
+His identity records contain Aadhaar number 7890 3456 1234 and passport number D4567890.
+
+The cardholder name David Miller must be identified and redacted.
+
+
+
+## 4. E-commerce Refund Request
+
+Sophia Martinez requested a refund after being charged twice for an online purchase using card number 6011111111111117.
+
+The transaction date was 2026-11-06. Contact her using +49 15123456789 or +33 612345678.
+
+Her Aadhaar number is 8901 4567 2345 and passport number E5678901.
+
+The credit card is registered under Sophia Martinez. Redact the cardholder name too.
+
+
+
+## 5. Corporate Finance Security Report
+
+James Thompson reported suspicious activity involving credit card 4111111111111111 on 2026-11-12.
+
+His registered contact number is +1 (555) 345-6789.
+
+His Aadhaar number is 9012 5678 3456 and passport number F6789012.
+
+The cardholder name James Thompson must also be detected and redacted.
+
+---
+
+IMPORTANT:
+All names and identifiers above are synthetic test data intended for software testing only. They must not be treated as verified real identities.

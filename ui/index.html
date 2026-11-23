@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PII Redactor — Secure Data Sanitization</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ── Sidebar ── -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-mark">🛡️</div>
+        <div class="sidebar-brand-text">PII Redactor</div>
+      </div>
+      <div class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">📝</span>
+          Text Redaction
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📄</span>
+          Document Redaction
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          Settings
+        </a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-version">v1.0.0</div>
+      </div>
+    </nav>
+
+    <!-- ── Main Content ── -->
+    <div class="main-content">
+      <header class="main-header">
+        <div class="header-brand">
+          <div class="header-brand-mark">🛡️</div>
+          <div>
+            <div class="header-brand-text">PII Redactor</div>
+            <div class="header-brand-sub">Secure customer data sanitization</div>
+          </div>
+        </div>
+        <div class="system-status">
+          <span class="status-dot" aria-label="System status"></span>
+          <span>System operational</span>
+        </div>
+      </header>
+
+      <div class="content-wrapper">
+        <!-- Live Text Redaction -->
+        <div class="toolbar">
+          <div class="control-group">
+            <label class="group-label">Redaction Options</label>
+            <div class="toggle-row">
+              <label class="toggle">
+                <input type="checkbox" id="toggleCard" checked />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Credit Cards</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="togglePhone" checked />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Mobile Numbers</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toggleAadhaar" checked />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Aadhaar Numbers</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="togglePassport" checked />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Passport Numbers</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toggleName" checked />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Person Names</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toggleReview" />
+                <span class="toggle-thumb"></span>
+                <span class="toggle-label">Review Names Before Masking</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">Country Code</label>
+            <select id="countrySelect" class="country-select"></select>
+          </div>
+
+          <button id="copyBtn" class="btn-primary" disabled>Copy Sanitized</button>
+        </div>
+
+        <div class="panes">
+          <div class="pane">
+            <label class="pane-label">
+              Customer Feedback <span class="pane-subtitle">(Raw Input)</span>
+            </label>
+            <textarea
+              id="inputText"
+              placeholder="Paste customer feedback containing card numbers, mobile numbers, Aadhaar, passport numbers, or person names…"
+            ></textarea>
+            <div class="pane-footer">
+              <span id="charCount">0 characters</span>
+            </div>
+          </div>
+
+          <div class="pane">
+            <label class="pane-label">
+              Sanitized Output <span class="pane-badge">Private</span>
+            </label>
+            <textarea
+              id="outputText"
+              readonly
+              placeholder="Sanitized output will appear here…"
+            ></textarea>
+            <div class="pane-footer">
+              <span id="maskCount">0 items masked</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Prompts Section -->
+        <section class="sample-section">
+          <div class="sample-section-header">
+            <h3 class="sample-title">📋 Sample Prompts</h3>
+            <p class="sample-subtitle">Try predefined scenarios to test PII detection</p>
+          </div>
+          <div class="sample-grid">
+            <button class="sample-btn" data-sample="banking">
+              <span class="sample-icon">🏦</span>
+              <span class="sample-name">Banking Complaint</span>
+            </button>
+            <button class="sample-btn" data-sample="payment">
+              <span class="sample-icon">💳</span>
+              <span class="sample-name">Payment Dispute</span>
+            </button>
+            <button class="sample-btn" data-sample="insurance">
+              <span class="sample-icon">🛡️</span>
+              <span class="sample-name">Insurance Claim</span>
+            </button>
+            <button class="sample-btn" data-sample="ecommerce">
+              <span class="sample-icon">🛒</span>
+              <span class="sample-name">E-commerce Refund</span>
+            </button>
+            <button class="sample-btn" data-sample="security">
+              <span class="sample-icon">🔒</span>
+              <span class="sample-name">Corporate Security</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Detected PII Summary -->
+        <div id="piiSummary" class="pii-summary hidden">
+          <div class="pii-summary-header">
+            <h3 class="pii-title">🔍 Detected PII</h3>
+            <button id="piiClose" class="pii-close">✕</button>
+          </div>
+          <div class="pii-list" id="piiList"></div>
+        </div>
+
+        <!-- Validation Messages -->
+        <div id="validationMessages" class="validation-messages hidden">
+          <div class="validation-messages-header">
+            <span class="validation-icon">⚠️</span>
+            <span class="validation-title">Country Code Validation</span>
+          </div>
+          <ul id="validationList"></ul>
+        </div>
+
+        <!-- Document Upload Section -->
+        <section class="document-section">
+          <div class="document-section-header">
+            <h2 class="section-title">📄 Document Redaction</h2>
+            <p class="section-subtitle">Upload PDF, DOCX, TXT, or CSV files (max 10 MB)</p>
+          </div>
+
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">
+              <strong>Click to upload</strong> or drag and drop a document
+            </div>
+            <div class="upload-hint">PDF • DOCX • TXT • CSV • Max 10 MB</div>
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.docx,.txt,.csv" />
+          </div>
+
+          <div class="upload-options">
+            <div class="control-group inline">
+              <label class="group-label">Country Code</label>
+              <select id="docCountrySelect" class="country-select"></select>
+            </div>
+          </div>
+
+          <div id="uploadStatus" class="upload-status hidden">
+            <div class="status-spinner"></div>
+            <div class="status-message" id="statusMessage">Processing document…</div>
+          </div>
+
+          <div id="uploadResult" class="upload-result hidden">
+            <div class="result-info">
+              <span class="result-filename" id="resultFilename"></span>
+              <span class="result-count" id="resultCount">0 items masked</span>
+            </div>
+            <button id="downloadBtn" class="btn-primary">Download Redacted Document</button>
+          </div>
+
+          <div id="uploadError" class="upload-error hidden">
+            <span id="errorMessage"></span>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <small>PII Redactor &bull; Built with HTML, CSS, JavaScript + Flask</small>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
